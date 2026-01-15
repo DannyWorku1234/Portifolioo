@@ -1,0 +1,167 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0 50px;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Terminal Window Look */
+.terminalHeader {
+    background: #2d2d2d;
+    padding: 0.5rem 1rem;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #333;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.terminalTitle {
+    margin-left: auto;
+    margin-right: auto;
+    color: #888;
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+}
+
+.terminalBody {
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid #333;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 1.5rem 0 0.5rem;
+    line-height: normal;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    min-height: 1.5em;
+    /* Prevent jump */
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+}
+
+.cursor {
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+    color: var(--accent-primary);
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.ctaGroup {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btnPrimary,
+.btnSecondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btnPrimary {
+    background: var(--accent-primary);
+    color: #000;
+    border: 1px solid var(--accent-primary);
+}
+
+.btnPrimary:hover {
+    background: transparent;
+    color: var(--accent-primary);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+}
+
+.btnSecondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid #444;
+}
+
+.btnSecondary:hover {
+    border-color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Background Effects */
+.gridOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    background-image:
+        linear-gradient(rgba(10, 10, 10, 0.2), rgba(10, 10, 10, 0.2)),
+        linear-gradient(#1a1a1a 1px, transparent 1px),
+        linear-gradient(90deg, #1a1a1a 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    opacity: 0.3;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .terminalBody {
+        padding: 1.5rem;
+    }
+}
